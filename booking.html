@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Pet Booking</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<h1>🐾 Pet Booking</h1>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="pets.html">Pets</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="booking.html">Booking</a>
+</nav>
+</header>
+
+<section class="content">
+
+<h2>Book Your Pet</h2>
+
+<form onsubmit="showDetails(event)">
+
+<label>Name:</label><br>
+<input type="text" id="name" required><br><br>
+
+<label>Email:</label><br>
+<input type="email" id="email" required><br><br>
+
+<label>Select Pet:</label><br>
+<select id="pet">
+<option value="Dog">Dog 🐶</option>
+<option value="Cat">Cat 🐱</option>
+<option value="Rabbit">Rabbit 🐰</option>
+<option value="Bird">Bird 🦜</option>
+</select>
+
+<br><br>
+
+<button type="submit">Book Now</button>
+
+</form>
+
+</section>
+
+<!-- DISPLAY BOOKING DETAILS -->
+<section id="result" class="content"></section>
+
+<script>
+
+function showDetails(event){
+event.preventDefault();
+
+let name = document.getElementById("name").value;
+let email = document.getElementById("email").value;
+let pet = document.getElementById("pet").value;
+
+let petInfo="";
+
+if(pet==="Dog"){
+petInfo="Dog 🐶 | Breed: Labrador | Name: April | Age: 2 years | Gender: Female";
+}
+else if(pet==="Cat"){
+petInfo="Cat 🐱 | Breed: Persian Cat | Name: Lilly | Age: 1 year | Gender: Female";
+}
+else if(pet==="Rabbit"){
+petInfo="Rabbit 🐰 | Breed: Holland Lop | Name: Bella | Age: 6 months | Gender: Female";
+}
+else{
+petInfo="Parrot 🦜 | Breed: Sun Conure | Name:Tom | Age:  5 months | Gender: Male";
+}
+
+document.getElementById("result").innerHTML = `
+<h2>✅ Booking Confirmed!</h2>
+<p><b>Name:</b> ${name}</p>
+<p><b>Email:</b> ${email}</p>
+<p><b>Selected Pet:</b> ${pet}</p>
+
+<h3>Pet Details</h3>
+<p>${petInfo}</p>
+`;
+
+}
+
+</script>
+
+</body>
+</html>
